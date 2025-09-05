@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card p-4">
+                <h2 class="mb-3">Leave a Review for {{ salon.name }}</h2>
+                <form method="POST" action="">
+                    {{ form.hidden_tag() }}
+                    <fieldset class="form-group">
+                        <div class="form-group mb-3">
+                            {{ form.rating.label(class="form-control-label") }}
+                            {{ form.rating(class="form-select") }}
+                        </div>
+                        <div class="form-group mb-3">
+                            {{ form.content.label(class="form-control-label") }}
+                            {{ form.content(class="form-control", rows=5) }}
+                        </div>
+                    </fieldset>
+                    <div class="form-group">
+                        {{ form.submit(class="btn btn-primary") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

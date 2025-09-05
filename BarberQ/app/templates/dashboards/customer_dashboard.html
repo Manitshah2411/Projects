@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .dashboard-container {
+        padding: 40px 0;
+    }
+    .dashboard-header {
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 30px;
+    }
+    /* --- Next Appointment Card --- */
+    .next-appointment-card {
+        background: linear-gradient(45deg, #0d6efd, #0b5ed7);
+        color: #fff;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(13, 110, 253, 0.3);
+    }
+    .next-appointment-card .label {
+        font-size: 0.9rem;
+        font-weight: 500;
+        opacity: 0.8;
+        text-transform: uppercase;
+    }
+    .next-appointment-card .salon-name {
+        font-size: 2rem;
+        font-weight: 600;
+        margin: 5px 0;
+    }
+    .next-appointment-card .details {
+        font-size: 1.1rem;
+    }
+    .next-appointment-card .details i {
+        width: 20px;
+        margin-right: 10px;
+    }
+    .btn-cancel {
+        background-color: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        color: #fff;
+        font-weight: 500;
+        border-radius: 50px;
+        padding: 8px 15px;
+        font-size: 0.9rem;
+        transition: background-color 0.2s ease;
+    }
+    .btn-cancel:hover {
+        background-color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* --- No Appointments Card --- */
+    .no-appointments-card {
+        background: #fff;
+        border-radius: 15px;
+        padding: 40px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    .no-appointments-card .icon {
+        font-size: 3rem;
+        color: #0d6efd;
+        margin-bottom: 20px;
+    }
+    .no-appointments-card .btn-book {
+        font-size: 1.1rem;
+        font-weight: 600;
+        padding: 12px 30px;
+        border-radius: 50px;
+    }
+
+    /* --- Appointment History --- */
+    .history-card {
+        background: #fff;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    .history-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+        border-bottom: 1px solid #e9ecef;
+    }
+    .history-item:last-child {
+        border-bottom: none;
+    }
+    .history-item .info .salon {
+        font-weight: 600;
+        color: #333;
+    }
+    .history-item .info .date {
+        color: #777;
+        font-size: 0.9rem;
+    }
+</style>
+
+<div class="container dashboard-container">
+    <h1 class="dashboard-header">Welcome back, {{ current_user.username }}!</h1>
+
+    <div class="row g-4">
+        <!-- Main Content: Upcoming Appointment -->
+        <div class="col-lg-8">
+            {% if upcoming %}
+                <div class="next-appointment-card">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <div class="label">Your Next Appointment</div>
+                            <h2 class="salon-name">{{ upcoming[0].salon.name }}</h2>
+                        </div>
+                        <!-- THIS IS THE CANCEL BUTTON FORM -->
+                        <form action="{{ url_for('main.cancel_appointment', appointment_id=upcoming[0].id) }}" method="POST">
+                            <button type="submit" class="btn btn-cancel">Cancel</button>
+                        </form>
+                    </div>
+                    <div class="details mt-3">
+                        <p class="mb-2"><i class="fas fa-cut"></i> <strong>Service:</strong> {{ upcoming[0].service.name }}</p>
+                        <p class="mb-0"><i class="fas fa-calendar-alt"></i> <strong>Date:</strong> {{ upcoming[0].appointment_time.strftime('%A, %B %d, %Y at %I:%M %p') }}</p>
+                    </div>
+                </div>
+            {% else %}
+                <div class="no-appointments-card">
+                    <div class="icon"><i class="far fa-calendar-plus"></i></div>
+                    <h3>No upcoming appointments</h3>
+                    <p class="text-muted mb-4">Ready for your next fresh look? Book now!</p>
+                    <a href="{{ url_for('main.list_salons') }}" class="btn btn-primary btn-book">Find a Salon</a>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Sidebar: Appointment History -->
+        <div class="col-lg-4">
+            <div class="history-card">
+                <h4 class="mb-3">Appointment History</h4>
+                {% if past %}
+                    <div class="list-group list-group-flush">
+                        {% for appt in past %}
+                        <div class="history-item">
+                            <div class="info">
+                                <div class="salon">{{ appt.salon.name }}</div>
+                                <div class="date">{{ appt.appointment_time.strftime('%B %d, %Y') }}</div>
+                            </div>
+                            <a href="{{ url_for('main.leave_review', appointment_id=appt.id) }}" class="btn btn-sm btn-outline-primary">Leave a Review</a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted">You have no past appointments.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

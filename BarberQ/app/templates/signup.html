@@ -1,0 +1,199 @@
+ {% extends "base.html" %}
+
+ {% block content %}
+ <style>
+     @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+     .signup-page-wrapper {
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         min-height: calc(100vh - 150px); /* Adjust based on your header/footer height */
+         padding: 20px;
+     }
+
+     .signup-container {
+         display: flex;
+         max-width: 900px;
+         width: 100%;
+         background: #fff;
+         border-radius: 20px;
+         box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+         overflow: hidden;
+     }
+
+     .signup-image-section {
+         flex-basis: 50%;
+         background: url("{{ url_for('static', filename='signup_bg.jpg') }}") no-repeat center center;
+         background-size: cover;
+     }
+
+     .signup-form-section {
+         flex-basis: 50%;
+         padding: 50px 40px;
+     }
+
+     .signup-form-section h2 {
+         font-weight: 700;
+         font-size: 2rem;
+         color: #2c3e50;
+         margin-bottom: 10px;
+     }
+
+     .signup-form-section p {
+         color: #777;
+         margin-bottom: 30px;
+     }
+
+     .form-group {
+         position: relative;
+         margin-bottom: 20px;
+     }
+
+     .form-control {
+         width: 100%;
+         padding: 12px 12px 12px 40px; /* Space for the icon */
+         border: 1px solid #ddd;
+         border-radius: 10px;
+         font-size: 1rem;
+         transition: border-color 0.3s ease;
+     }
+
+     .form-control:focus {
+         border-color: #0d6efd;
+         box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+         outline: none;
+     }
+
+     .form-group .icon {
+         position: absolute;
+         left: 15px;
+         top: 50%;
+         transform: translateY(-50%);
+         color: #aaa;
+     }
+
+     .btn-submit {
+         width: 100%;
+         background: linear-gradient(45deg, #0d6efd, #0b5ed7);
+         color: white;
+         padding: 14px;
+         border: none;
+         border-radius: 10px;
+         font-size: 1.1rem;
+         font-weight: 600;
+         cursor: pointer;
+         transition: all 0.3s ease;
+     }
+
+     .btn-submit:hover {
+         transform: translateY(-2px);
+         box-shadow: 0 5px 15px rgba(13, 110, 253, 0.3);
+     }
+
+     .separator {
+         text-align: center;
+         margin: 30px 0;
+         color: #ccc;
+     }
+
+     .social-login .btn {
+         width: 100%;
+         margin-bottom: 10px;
+         font-weight: 500;
+     }
+
+     .signup-link {
+         text-align: center;
+         margin-top: 20px;
+         color: #555;
+     }
+
+     .signup-link a {
+         color: #0d6efd;
+         font-weight: 600;
+         text-decoration: none;
+     }
+
+     .terms-conditions {
+         font-size: 0.8rem;
+         color: #777;
+         margin-top: 15px;
+         text-align: center;
+     }
+
+     .terms-conditions a {
+         color: #0d6efd;
+         text-decoration: underline;
+     }
+ </style>
+
+ <div class="signup-page-wrapper">
+     <div class="signup-container">
+         <div class="signup-image-section">
+             </div>
+         <div class="signup-form-section">
+             <h2>Create Account</h2>
+             <p>Sign up to join the BarberQ experience.</p>
+
+             <form method="POST">
+                 {{ form.hidden_tag() }}
+
+                 <div class="form-group">
+                     <i class="fas fa-user icon"></i>
+                     {{ form.username(class="form-control", placeholder="Username") }}
+                     {% for error in form.username.errors %}
+                     <div class="text-danger small">{{ error }}</div>
+                     {% endfor %}
+                 </div>
+
+                 <div class="form-group">
+                     <i class="fas fa-envelope icon"></i>
+                     {{ form.email(class="form-control", placeholder="Email") }}
+                     {% for error in form.email.errors %}
+                     <div class="text-danger small">{{ error }}</div>
+                     {% endfor %}
+                 </div>
+
+                 <div class="form-group">
+                     <i class="fas fa-lock icon"></i>
+                     {{ form.password(class="form-control", placeholder="Password") }}
+                     {% for error in form.password.errors %}
+                     <div class="text-danger small">{{ error }}</div>
+                     {% endfor %}
+                 </div>
+
+                 <div class="form-group">
+                     <i class="fas fa-lock icon"></i>
+                     {{ form.confirm_password(class="form-control", placeholder="Confirm Password") }}
+                     {% for error in form.confirm_password.errors %}
+                     <div class="text-danger small">{{ error }}</div>
+                     {% endfor %}
+                 </div>
+
+                 <div class="form-group">
+                     <i class="fas fa-briefcase icon"></i>
+                     {{ form.role(class="form-control") }}
+                     {% for error in form.role.errors %}
+                     <div class="text-danger small">{{ error }}</div>
+                     {% endfor %}
+                 </div>
+
+                 <button type="submit" class="btn-submit">Sign Up</button>
+
+
+                 <div class="signup-link">
+                     Already have an account? <a href="{{ url_for('main.signin') }}">Sign In</a>
+                 </div>
+
+                 <div class="terms-conditions">
+                     By signing up, you agree to our <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a>.
+                 </div>
+             </form>
+         </div>
+     </div>
+ </div>
+
+ <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+ {% endblock %}
+ 

@@ -1,0 +1,289 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* Using a more specific selector to avoid conflicts */
+    .page-content {
+        font-family: 'Poppins', sans-serif;
+    }
+
+    /* --- Hero Section (Slightly adjusted for flow) --- */
+    .hero-section {
+        height: 90vh; /* A bit less than full screen to hint at more content below */
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("{{ url_for('static', filename='home_bg.png') }}");
+        background-size: cover;
+        background-position: center;
+        z-index: -2;
+    }
+
+    .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(255, 255, 255, 0.7); /* Slightly more transparent */
+        z-index: -1;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        color: #2c3e50;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    .hero-content h1 {
+        font-size: 4rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .hero-content p {
+        font-size: 1.25rem;
+        font-weight: 400;
+        margin-bottom: 2rem;
+        max-width: 600px;
+    }
+
+    .hero-content .btn-get-started {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #fff;
+        background-color: #0d6efd;
+        padding: 15px 35px;
+        border-radius: 50px;
+        text-decoration: none;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .hero-content .btn-get-started:hover {
+        background-color: #0b5ed7;
+        transform: translateY(-3px);
+    }
+    
+    /* --- Shared Section Styles --- */
+    .section {
+        padding: 80px 0;
+    }
+    
+    .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+        font-size: 2.5rem;
+        font-weight: 600;
+        color: #2c3e50;
+    }
+
+    /* --- How It Works Section --- */
+    .how-it-works {
+        background-color: #ffffff;
+    }
+    .step-card {
+        text-align: center;
+        padding: 20px;
+    }
+    .step-icon {
+        font-size: 3rem;
+        color: #0d6efd;
+        background-color: #e7f3ff;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+    .step-card h3 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 10px;
+    }
+    .step-card p {
+        color: #666;
+    }
+
+    /* --- Features Section --- */
+    .features {
+        background-color: #f8f9fa;
+    }
+    .feature-card {
+        background: #ffffff;
+        padding: 40px 30px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(13, 110, 253, 0.15);
+    }
+
+    /* --- Testimonials Section --- */
+    .testimonials {
+        background-color: #ffffff;
+    }
+    .testimonial-card {
+        background: #f8f9fa;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+    }
+    .testimonial-card img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        margin-bottom: 20px;
+        object-fit: cover;
+    }
+    .testimonial-card .name {
+        font-weight: 600;
+        color: #333;
+    }
+
+    /* --- Call to Action Section --- */
+    .cta-section {
+        background: linear-gradient(45deg, #0d6efd, #0b5ed7);
+        color: #fff;
+        text-align: center;
+    }
+    .cta-section .btn {
+        background-color: #fff;
+        color: #0d6efd;
+        font-weight: 600;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<div class="page-content">
+    <div class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Welcome to BarberQ</h1>
+            <p>Scan, Book & Relax. Your smart queue experience begins here!</p>
+            <a href="{{ url_for('main.signup') }}" class="btn-get-started">Get Started</a>
+        </div>
+    </div>
+
+    <section class="section how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-icon"><i class="fas fa-search"></i></div>
+                        <h3>1. Find a Salon</h3>
+                        <p>Discover top-rated barbershops and stylists near you.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-icon"><i class="fas fa-calendar-alt"></i></div>
+                        <h3>2. Book Your Slot</h3>
+                        <p>Choose your service and book a convenient time slot instantly.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-icon"><i class="fas fa-couch"></i></div>
+                        <h3>3. Relax & Arrive</h3>
+                        <p>Get live queue updates and arrive just in time for your turn.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section features">
+        <div class="container">
+            <h2 class="section-title">Why Choose BarberQ?</h2>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="step-icon"><i class="fas fa-clock"></i></div>
+                        <h3>Live Queue & ETA</h3>
+                        <p>No more waiting. See your real-time position and estimated time of arrival.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="step-icon"><i class="fas fa-star"></i></div>
+                        <h3>Verified Reviews</h3>
+                        <p>Make confident choices based on genuine feedback from other customers.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="step-icon"><i class="fas fa-bell"></i></div>
+                        <h3>Smart Notifications</h3>
+                        <p>Get timely reminders so you never miss an appointment or your spot in line.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Users Say</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <img src="static/messi.jpg" alt="User Photo">
+                        <p>"BarberQ has changed the way I get a haircut. No more guessing games or long waits. Absolutely brilliant!"</p>
+                        <div class="name">- Lionel Messi</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <img src="static/khan.jpg" alt="User Photo">
+                        <p>"As a salon owner, this has streamlined my entire booking process. I can focus on my clients, not the phone."</p>
+                        <div class="name">- Shah Rukh Khan</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <img src="static/musk.jpg" alt="User Photo">
+                        <p>"The live queue feature is a lifesaver! I can join from my office and head over when it's my turn. Highly recommend."</p>
+                        <div class="name">- Elon Musk</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section cta-section">
+        <div class="container">
+            <h2 class="section-title" style="color: #fff;">Ready to Elevate Your Style?</h2>
+            <p class="lead mb-4">Join thousands of users and hundreds of barbers on India's smartest salon platform.</p>
+            <a href="{{ url_for('main.signup') }}" class="btn btn-lg">Sign Up for Free</a>
+        </div>
+    </section>
+</div>
+
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+{% endblock content %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .salon-image-lg {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+        border-radius: 15px;
+    }
+    .details-card {
+        background-color: #f8f9fa;
+        border-radius: 15px;
+        padding: 30px;
+    }
+    .service-item {
+        border-bottom: 1px solid #e9ecef;
+        padding: 15px 0;
+    }
+    .service-item:last-child {
+        border-bottom: none;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="row">
+        <!-- Left Side: Image and Services -->
+        <div class="col-lg-8">
+            <img src="{{ url_for('static', filename='salon_pics/' + salon.image_file) }}" class="salon-image-lg mb-4" alt="{{ salon.name }}">
+            <h2>{{ salon.name }}</h2>
+            <p class="text-muted"><i class="fas fa-map-marker-alt"></i> {{ salon.address }}</p>
+            <hr>
+            <h4>Services Offered</h4>
+            <div class="list-group">
+                {% for service in salon.services %}
+                <div class="list-group-item service-item">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h5 class="mb-1">{{ service.name }}</h5>
+                        <small>{{ service.duration }} mins</small>
+                    </div>
+                    <p class="mb-1">{{ service.description }}</p>
+                    <strong class="text-primary">₹{{ "%.2f"|format(service.price) }}</strong>
+                </div>
+                {% else %}
+                <p>This salon has not added any services yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Right Side: Booking Card -->
+        <div class="col-lg-4">
+            <div class="card details-card">
+                <h3 class="border-bottom pb-2 mb-3">Book an Appointment</h3>
+                <form method="POST" action="">
+                    {{ form.hidden_tag() }}
+                    <div class="form-group mb-3">
+                        {{ form.service.label(class="form-control-label") }}
+                        {{ form.service(class="form-select") }}
+                    </div>
+                    <div class="form-group mb-3">
+                        {{ form.appointment_time.label(class="form-control-label") }}
+                        {{ form.appointment_time(class="form-control") }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.submit(class="btn btn-primary w-100 btn-lg") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
